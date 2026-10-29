@@ -13,6 +13,7 @@
     openapi-generator-cli
     flutter
     vscode
+    gh
   ];
 
   # Convenience scripts exposing native devenv commands

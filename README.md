@@ -6,7 +6,7 @@ This directory contains a flexible, reproducible development environment for qui
 
 ## 🚀 Devenv vs. Docker Comparison
 
-| Feature | Devenv (Nix) | Docker |
+| Feature | Devenv (Nix) | Docker 
 |---|---|---|
 | **Startup Speed** | Instant (native process speed) | Moderate (virtualization / container startup overhead) |
 | **Filesystem Access** | Direct native performance | Can suffer from volume mount latency on macOS/Windows |
