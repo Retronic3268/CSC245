@@ -34,6 +34,9 @@
     ]
   },
   "emulators": {
+    "auth": {
+      "port": 9099
+    },
     "functions": {
       "port": 5001
     },
@@ -47,14 +50,5 @@
       "enabled": true
     },
     "singleProjectMode": true
-  },
-  "auth": {
-    "providers": {
-      "emailPassword": true,
-      "googleSignIn": {
-        "oAuthBrandDisplayName": "Procrastinot",
-        "supportEmail": "support@undefined.firebaseapp.com"
-      }
-    }
   }
 }

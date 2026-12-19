@@ -54,6 +54,1270 @@ body {
   margin: 0;
 }
 
+.home-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(1126px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  border-inline: 1px solid var(--border);
+}
+
+.home-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  text-align: left;
+}
+
+.home-header h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -0.8px;
+}
+
+.profile-error {
+  margin: 0 24px;
+}
+
+.profile-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: auto;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-greeting {
+  color: var(--text-h);
+}
+
+.sign-out-button {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.sign-out-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.sign-out-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.room-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.room-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.room-list {
+  width: min(calc(100% - 32px), 720px);
+  margin: 24px auto;
+  text-align: left;
+}
+
+.room-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.room-list-header h2 {
+  margin: 0;
+}
+
+.add-room-button {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.add-room-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.add-room-button:focus-visible,
+.dialog-close-button:focus-visible,
+.create-room-submit:focus-visible,
+.create-room-dialog input:focus-visible,
+.create-room-dialog textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.room-list-items {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 20px 0 0;
+  list-style: none;
+}
+
+.join-room-button,
+.invite-room-button {
+  padding: 9px 16px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.join-room-button {
+  margin-top: 20px;
+}
+
+.join-room-button:hover,
+.invite-room-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.join-room-button:focus-visible,
+.invite-room-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.invite-room-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.room-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px;
+  min-height: 100svh;
+}
+
+.room-page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.room-page-header > a {
+  flex: none;
+}
+
+.room-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 0;
+  min-width: 0;
+  text-align: left;
+}
+
+.room-title-row,
+.room-description-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.room-heading h1 {
+  flex: none;
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: -0.8px;
+}
+
+.room-description {
+  min-width: 0;
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.room-edit-button {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.room-edit-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.room-edit-button:hover,
+.room-edit-actions button:hover {
+  box-shadow: var(--shadow);
+}
+
+.room-edit-button:focus-visible,
+.room-edit-actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.room-edit-form {
+  display: grid;
+  gap: 8px;
+  width: min(100%, 440px);
+}
+
+.room-edit-form input,
+.room-edit-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.room-edit-form textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+.room-edit-form p {
+  margin: 0;
+}
+
+.room-edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.room-edit-actions button {
+  padding: 5px 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: 5px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.room-edit-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.room-members-container {
+  flex: none;
+  position: relative;
+}
+
+.room-members-button,
+.room-members-retry,
+.room-ownership-toggle,
+.room-ownership-submit {
+  padding: 8px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.room-members-button:hover,
+.room-members-retry:hover,
+.room-ownership-toggle:hover,
+.room-ownership-submit:hover {
+  box-shadow: var(--shadow);
+}
+
+.room-members-button:focus-visible,
+.room-members-retry:focus-visible,
+.room-ownership-toggle:focus-visible,
+.room-ownership-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.room-members-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 48px));
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+
+.room-members-panel h2 {
+  margin-bottom: 12px;
+}
+
+.room-members-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.room-members-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.room-ownership-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.room-ownership-form {
+  display: grid;
+  gap: 8px;
+}
+
+.room-ownership-form select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.room-ownership-form p {
+  margin: 0;
+  color: #b42318;
+}
+
+.room-ownership-toggle:disabled,
+.room-ownership-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.room-member-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.room-member-owner {
+  flex: none;
+  color: #d99a00;
+}
+
+.room-page-actions {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(720px, 100%);
+  margin-top: auto;
+}
+
+.room-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.room-sessions {
+  width: min(720px, 100%);
+  text-align: left;
+}
+
+.room-sessions h2 {
+  margin-bottom: 12px;
+}
+
+.room-session-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.room-session-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--social-bg);
+}
+
+.room-session-link {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.room-session-link:hover {
+  background: var(--accent-bg);
+}
+
+.room-session-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.room-session-name {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.room-session-mode {
+  text-transform: capitalize;
+}
+
+.room-sessions > .join-room-button {
+  margin-top: 20px;
+}
+
+.session-page {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 24px;
+  text-align: left;
+}
+
+.session-page-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.session-page-titles {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.session-room-name {
+  color: var(--accent);
+  font-size: 0.9em;
+}
+
+.session-page-titles h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 36px;
+  letter-spacing: -0.8px;
+}
+
+.session-tasks {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(360px, 100%);
+  margin-top: 48px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.session-tasks h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.session-task-summary {
+  margin: -4px 0 12px;
+  color: var(--text);
+  font-size: 0.9em;
+}
+
+.session-tasks > .add-session-task-button {
+  margin-top: 12px;
+}
+
+.session-task-items {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.session-task-items li {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--social-bg);
+}
+
+.session-task-items li.session-task-completed {
+  background: var(--bg);
+  opacity: 0.65;
+}
+
+.session-task-completed .session-task-completion-bar span {
+  background: var(--text);
+}
+
+.session-task-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.session-task-main > span:first-child {
+  min-width: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.session-task-completion-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.session-task-completion-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.session-task-progress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.session-task-progress button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--accent-border);
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.session-task-progress button:hover:not(:disabled) {
+  box-shadow: var(--shadow);
+}
+
+.session-task-progress button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.session-task-progress button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.session-task-count {
+  min-width: 38px;
+  color: var(--text);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.session-task-count-column {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 48px;
+}
+
+.session-task-count-column .session-task-completion-bar {
+  width: 100%;
+}
+
+.session-task-ended-status {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 48px;
+  color: var(--text);
+  font-size: 0.85em;
+}
+
+.session-task-ended-status .session-task-completion-bar {
+  width: 100%;
+}
+
+.session-task-progress button:first-child {
+  color: var(--text);
+}
+
+.session-task-progress button:last-child {
+  background: var(--accent);
+  color: white;
+}
+
+.session-task-progress button:last-child:disabled {
+  background: var(--accent-bg);
+  color: var(--text);
+}
+
+.session-task-progress button.session-task-end-button {
+  width: auto;
+  min-width: 76px;
+  padding: 0 8px;
+  border-color: #b42318;
+  border-radius: 6px;
+  background: #b42318;
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.session-task-progress button.session-task-end-button:hover:not(:disabled) {
+  background: #912018;
+}
+
+.session-members {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(280px, calc(100% - 48px));
+  max-height: calc(100svh - 48px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  text-align: left;
+}
+
+.session-members h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.session-member-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.session-member-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.session-member-info {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.session-member-task-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.session-member-task-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.session-member-list time {
+  flex: none;
+  color: var(--text);
+  font-size: 0.85em;
+}
+
+.session-focus {
+  position: absolute;
+  inset: 24px 0 auto;
+  display: grid;
+  place-items: start center;
+  pointer-events: none;
+}
+
+.session-timer-ring {
+  position: relative;
+  width: 100px;
+  aspect-ratio: 1;
+}
+
+.session-progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.session-progress-track,
+.session-progress-value {
+  fill: none;
+  stroke-width: 5;
+}
+
+.session-progress-track {
+  stroke: var(--border);
+}
+
+.session-progress-value {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s linear;
+}
+
+.session-timer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.session-mode-field {
+  display: grid;
+  gap: 6px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.pomodoro-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pomodoro-fields label {
+  min-width: 0;
+  grid-template-rows: 2.4em auto;
+  align-content: start;
+  font-size: 0.8em;
+}
+
+.pomodoro-fields label > span {
+  line-height: 1.2;
+}
+
+.pomodoro-fields input {
+  min-width: 0;
+  padding: 8px 6px;
+  font-size: 1.15em;
+}
+
+.session-mode-options {
+  display: flex;
+  gap: 8px;
+}
+
+.session-mode-button,
+.session-cancel-button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.session-mode-button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.session-mode-button:focus-visible,
+.session-cancel-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.session-mode-button:disabled,
+.session-cancel-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.session-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.session-dialog-actions > button {
+  flex: 1;
+}
+
+.session-cancel-button {
+  border-color: var(--border);
+}
+
+.session-cancel-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.room-invite-details {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.room-invite-details code {
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+
+.delete-room-button,
+.leave-room-button {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #b42318;
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.delete-room-button:hover,
+.leave-room-button:hover {
+  background: #912018;
+}
+
+.delete-room-button:focus-visible,
+.leave-room-button:focus-visible {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+}
+
+.delete-room-button:disabled,
+.leave-room-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.create-room-dialog {
+  width: min(calc(100% - 48px), 440px);
+  max-width: none;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.session-ended-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 48px), 440px);
+  min-height: 144px;
+  padding: 8px;
+}
+
+.session-ended-dialog[open] {
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 16px;
+}
+
+.session-ended-dialog .dialog-close-button {
+  margin-left: auto;
+}
+
+.session-ended-content {
+  display: grid;
+  align-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.session-ended-title {
+  color: var(--text-h);
+  font-size: 1.1em;
+}
+
+.session-ended-message,
+.session-ended-votes {
+  font-size: 0.85em;
+}
+
+.session-ended-vote-error {
+  color: #b42318;
+  font-size: 0.8em;
+}
+
+.session-ended-countdown {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.session-ended-countdown span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+
+.session-ended-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.session-ended-actions button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.session-ended-actions button:hover {
+  box-shadow: var(--shadow);
+}
+
+.session-ended-actions button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.session-ended-return-button {
+  background: var(--accent);
+  color: white;
+}
+
+.session-ended-vote-button {
+  background: var(--accent-bg);
+}
+
+.session-ended-vote-button:disabled {
+  border-color: var(--border);
+  background: var(--border);
+  color: var(--text);
+  cursor: not-allowed;
+}
+
+.session-ended-vote-button:disabled:hover {
+  box-shadow: none;
+}
+
+.join-session-dialog {
+  width: min(calc(100% - 48px), 640px);
+}
+
+.session-task-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(120px, 160px);
+  gap: 16px;
+}
+
+.session-task-list {
+  display: grid;
+  gap: 12px;
+}
+
+.session-task-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 0 12px;
+}
+
+.session-task-row .session-task-fields {
+  grid-column: 1;
+}
+
+.session-task-created {
+  grid-column: 1;
+  color: var(--text);
+  font-size: 0.85em;
+}
+
+.remove-session-task-button {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  margin-top: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b42318;
+  color: white;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove-session-task-button:hover {
+  background: #912018;
+}
+
+.remove-session-task-button:focus-visible {
+  outline: 2px solid #b42318;
+  outline-offset: 2px;
+}
+
+.remove-session-task-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.add-session-task-button {
+  justify-self: start;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-border);
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+.add-session-task-button:hover {
+  box-shadow: var(--shadow);
+}
+
+.add-session-task-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.add-session-task-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.create-room-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+.create-room-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.create-room-header h2 {
+  margin: 0;
+}
+
+.dialog-close-button {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.create-room-form {
+  display: grid;
+  gap: 16px;
+}
+
+.create-room-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-h);
+  text-align: left;
+}
+
+.room-character-counter {
+  justify-self: end;
+  color: var(--text);
+  font-size: 0.85em;
+}
+
+.create-room-dialog input,
+.create-room-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.create-room-dialog textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.create-room-submit {
+  justify-self: end;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.create-room-submit:disabled,
+.dialog-close-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 600px) {
+  .room-session-link {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .session-page {
+    padding: 20px 16px;
+  }
+
+  .session-members {
+    top: 20px;
+    right: 16px;
+    width: min(260px, calc(100% - 32px));
+    max-height: calc(100svh - 40px);
+  }
+
+  .session-page-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .session-page-titles h1 {
+    font-size: 28px;
+  }
+
+  .session-tasks {
+    width: 100%;
+    margin-top: 56px;
+  }
+
+  .session-task-fields {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 10px;
+  }
+}
+
 #app {
   width: 1126px;
   max-width: 100%;

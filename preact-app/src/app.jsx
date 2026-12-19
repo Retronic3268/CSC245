@@ -1,104 +1,109 @@
-import { useState } from 'preact/hooks'
-import heroImg from './assets/hero.png'
-import preactLogo from './assets/preact.svg'
-import viteLogo from './assets/vite.svg'
-import './app.css'
+import { useEffect, useState } from "preact/hooks";
+import { onAuthStateChanged } from "firebase/auth";
+import { Login } from "./components/login";
+import { CreateRoom } from "./components/createRoom";
+import { JoinRoom } from "./components/joinRoom";
+import { RoomList } from "./components/roomsList";
+import { RoomPage } from "./components/roomPage";
+import { SessionPage } from "./components/sessionPage";
+import { api } from "./api";
+import { auth } from "./firebase";
 
 export function App() {
-  const [count, setCount] = useState(0)
+  const [user, setUser] = useState(null);
+  const [profileError, setProfileError] = useState("");
+  const [isCreateRoomOpen, setIsCreateRoomOpen] = useState(false);
+  const [isJoinRoomOpen, setIsJoinRoomOpen] = useState(false);
+  const sessionMatch = window.location.pathname.match(
+    /^\/rooms\/([^/]+)\/sessions\/([^/]+)\/?$/,
+  );
+  const roomMatch = window.location.pathname.match(/^\/rooms\/([^/]+)\/?$/);
+  const roomId = sessionMatch
+    ? decodeURIComponent(sessionMatch[1])
+    : roomMatch
+      ? decodeURIComponent(roomMatch[1])
+      : null;
+  const sessionId = sessionMatch ? decodeURIComponent(sessionMatch[2]) : null;
+
+  useEffect(() => {
+    let activeUserId = null;
+    const unsubscribe = onAuthStateChanged(auth, (authenticatedUser) => {
+      setUser(authenticatedUser);
+      setProfileError("");
+      activeUserId = authenticatedUser?.uid || null;
+      if (!authenticatedUser) return;
+
+      api.recordUserLogin().catch((err) => {
+        if (activeUserId === authenticatedUser.uid) {
+          setProfileError(
+            err instanceof Error
+              ? `Unable to update your user profile: ${err.message}`
+              : "Unable to update your user profile.",
+          );
+        }
+      });
+    });
+    return () => {
+      activeUserId = null;
+      unsubscribe();
+    };
+  }, []);
 
   return (
-    <>
-      <section id="center">
-        <div class="hero">
-          <img src={heroImg} class="base" width="170" height="179" alt="" />
-          <img src={preactLogo} class="framework" alt="Preact logo" />
-          <img src={viteLogo} class="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/app.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          class="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div class="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg class="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img class="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://preactjs.com/" target="_blank">
-                <img class="button-icon" src={preactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg class="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg class="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div class="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <main class={user && !roomId ? "home-page" : undefined}>
+      {!user ? (
+        <Login user={null} />
+      ) : sessionId ? (
+        <SessionPage
+          roomId={roomId}
+          sessionId={sessionId}
+          userId={user.uid}
+        />
+      ) : roomId ? (
+        <RoomPage roomId={roomId} user={user} />
+      ) : (
+        <>
+          <header class="home-header">
+            <h1>Procrastinot</h1>
+            <button
+              type="button"
+              class="add-room-button"
+              aria-label="Create room"
+              title="Create room"
+              onClick={() => setIsCreateRoomOpen(true)}
+            >
+              +
+            </button>
+          </header>
+          {profileError && <p class="profile-error" role="alert">{profileError}</p>}
+          <RoomList
+            user={user}
+            onJoinRoom={() => setIsJoinRoomOpen(true)}
+          />
+          <Login user={user} />
+          {isCreateRoomOpen && (
+            <CreateRoom
+              user={user}
+              onClose={() => setIsCreateRoomOpen(false)}
+              onCreated={(room) =>
+                window.location.assign(
+                  `/rooms/${encodeURIComponent(room.id)}`,
+                )
+              }
+            />
+          )}
+          {isJoinRoomOpen && (
+            <JoinRoom
+              onClose={() => setIsJoinRoomOpen(false)}
+              onJoined={(room) =>
+                window.location.assign(
+                  `/rooms/${encodeURIComponent(room.id)}`,
+                )
+              }
+            />
+          )}
+        </>
+      )}
+    </main>
+  );
 }
