@@ -853,6 +853,12 @@ body {
   transform: rotate(-90deg);
 }
 
+.session-progress-rest {
+  transform: rotate(-90deg) scaleY(-1);
+  transform-origin: center;
+  transform-box: view-box;
+}
+
 .session-progress-track,
 .session-progress-value {
   fill: none;
@@ -872,13 +878,23 @@ body {
 .session-timer {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   color: var(--text-h);
   font-family: var(--mono);
   font-size: 18px;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+}
+
+.session-phase {
+  margin-bottom: 2px;
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .session-mode-field {

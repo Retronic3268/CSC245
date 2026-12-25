@@ -27,8 +27,33 @@ export function StartSession({ roomId, onClose, onStarted }) {
       return;
     }
 
-    const length = Number(durationMinutes);
-    if (!Number.isSafeInteger(length) || length < 1) {
+    let length = Number(durationMinutes);
+    let pomodoroSettings;
+    if (mode === "pomodoro") {
+      const workLength = Number(workLengthMinutes);
+      const restLength = Number(restLengthMinutes);
+      const repeats = Number(pomodoroRepeats);
+      if (
+        !Number.isSafeInteger(workLength) ||
+        workLength < 1 ||
+        !Number.isSafeInteger(restLength) ||
+        restLength < 1 ||
+        !Number.isSafeInteger(repeats) ||
+        repeats < 1
+      ) {
+        setError(
+          "Pomodoro work length, rest length, and repeats must be whole numbers greater than zero.",
+        );
+        return;
+      }
+      pomodoroSettings = {
+        workLengthMinutes: workLength,
+        restLengthMinutes: restLength,
+        pomodoroRepeats: repeats,
+      };
+      length =
+        workLength * repeats + restLength * (repeats - 1);
+    } else if (!Number.isSafeInteger(length) || length < 1) {
       setError("Length must be a whole number of minutes greater than zero.");
       return;
     }
@@ -39,6 +64,7 @@ export function StartSession({ roomId, onClose, onStarted }) {
         name: sessionName,
         mode,
         durationMinutes: length,
+        ...pomodoroSettings,
         taskVisibility,
       });
       if (!session?.id) {

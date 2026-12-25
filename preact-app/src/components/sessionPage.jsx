@@ -16,6 +16,62 @@ function formatTime(totalSeconds) {
     : `${paddedMinutes}:${paddedSeconds}`;
 }
 
+function getPomodoroPhase(session, elapsedMs) {
+  if (!session || session.mode !== "pomodoro") return null;
+
+  const workLengthMinutes = Number(session.workLengthMinutes);
+  const restLengthMinutes = Number(session.restLengthMinutes);
+  const repeats = Number(session.pomodoroRepeats);
+  const hasSettings =
+    Number.isSafeInteger(workLengthMinutes) &&
+    workLengthMinutes > 0 &&
+    Number.isSafeInteger(restLengthMinutes) &&
+    restLengthMinutes > 0 &&
+    Number.isSafeInteger(repeats) &&
+    repeats > 0;
+
+  if (!hasSettings) {
+    return {
+      label: "Work",
+      remainingSeconds: Math.max(
+        0,
+        Math.ceil((session.durationMinutes * 60 * 1000 - elapsedMs) / 1000),
+      ),
+      progress: session.durationMinutes > 0
+        ? Math.min(Math.max(elapsedMs / (session.durationMinutes * 60 * 1000), 0), 1)
+        : 0,
+    };
+  }
+
+  const workMs = workLengthMinutes * 60 * 1000;
+  const restMs = restLengthMinutes * 60 * 1000;
+  let phaseElapsed = Math.max(elapsedMs, 0);
+
+  for (let repetition = 0; repetition < repeats; repetition += 1) {
+    if (phaseElapsed < workMs) {
+      return {
+        label: "Work",
+        remainingSeconds: Math.ceil((workMs - phaseElapsed) / 1000),
+        progress: workMs > 0 ? phaseElapsed / workMs : 0,
+      };
+    }
+    phaseElapsed -= workMs;
+
+    if (repetition < repeats - 1) {
+      if (phaseElapsed < restMs) {
+        return {
+          label: "Rest",
+          remainingSeconds: Math.ceil((restMs - phaseElapsed) / 1000),
+          progress: restMs > 0 ? 1 - phaseElapsed / restMs : 0,
+        };
+      }
+      phaseElapsed -= restMs;
+    }
+  }
+
+  return {label: "Work", remainingSeconds: 0, progress: 1};
+}
+
 function TaskCompletionBar({taskTitle, completionCount, completionTarget}) {
   const progress = (completionCount / completionTarget) * 100;
 
@@ -237,13 +293,21 @@ export function SessionPage({ roomId, sessionId, userId }) {
         ),
       )
     : 0;
-  const minutesRemaining = Math.floor(remainingSeconds / 60);
-  const secondsRemaining = remainingSeconds % 60;
   const durationMs = session ? session.durationMinutes * 60 * 1000 : 0;
   const elapsedMs = session
     ? Math.min(Math.max(now - session.startTime, 0), durationMs)
     : 0;
-  const progress = durationMs > 0 ? elapsedMs / durationMs : 0;
+  const pomodoroPhase = getPomodoroPhase(session, elapsedMs);
+  const progress = pomodoroPhase
+    ? pomodoroPhase.progress
+    : durationMs > 0
+      ? elapsedMs / durationMs
+      : 0;
+  const timerSeconds = pomodoroPhase
+    ? pomodoroPhase.remainingSeconds
+    : remainingSeconds;
+  const timerMinutes = Math.floor(timerSeconds / 60);
+  const timerSecondsRemainder = timerSeconds % 60;
   const circumference = 2 * Math.PI * 52;
   const isSessionEnded = Boolean(
     session && (session.endTime > 0 || remainingSeconds === 0),
@@ -276,6 +340,12 @@ export function SessionPage({ roomId, sessionId, userId }) {
               previousSession.startTime !== latestSession.startTime ||
               previousSession.durationMinutes !== latestSession.durationMinutes ||
               previousSession.endTime !== latestSession.endTime ||
+              previousSession.workLengthMinutes !==
+                latestSession.workLengthMinutes ||
+              previousSession.restLengthMinutes !==
+                latestSession.restLengthMinutes ||
+              previousSession.pomodoroRepeats !==
+                latestSession.pomodoroRepeats ||
               (previousSession.continuationRound || 0) !==
                 (latestSession.continuationRound || 0);
             return hasChanged
@@ -564,7 +634,7 @@ export function SessionPage({ roomId, sessionId, userId }) {
           <div class="session-focus">
             <div class="session-timer-ring">
               <svg
-                class="session-progress"
+                class={`session-progress${pomodoroPhase?.label === "Rest" ? " session-progress-rest" : ""}`}
                 viewBox="0 0 120 120"
                 role="progressbar"
                 aria-label="Session progress"
@@ -591,9 +661,12 @@ export function SessionPage({ roomId, sessionId, userId }) {
               <div
                 class="session-timer"
                 role="timer"
-                aria-label={`${minutesRemaining} minutes ${secondsRemaining} seconds remaining`}
+                aria-label={`${timerMinutes} minutes ${timerSecondsRemainder} seconds remaining${pomodoroPhase ? ` in ${pomodoroPhase.label.toLowerCase()} phase` : ""}`}
               >
-                {formatTime(remainingSeconds)}
+                {pomodoroPhase && (
+                  <span class="session-phase">{pomodoroPhase.label}</span>
+                )}
+                <span>{formatTime(timerSeconds)}</span>
               </div>
             </div>
           </div>

@@ -340,11 +340,38 @@ exports.helloWorld = onRequest({invoker: "public"}, async (request, response) =>
           message: "Task visibility must be public or private",
         });
       }
-      if (!Number.isSafeInteger(durationMinutes) || durationMinutes < 1) {
+      let pomodoroSettings = {};
+      if (mode === "pomodoro") {
+        const {workLengthMinutes, restLengthMinutes, pomodoroRepeats} =
+          request.body || {};
+        if (
+          !Number.isSafeInteger(workLengthMinutes) ||
+          workLengthMinutes < 1 ||
+          !Number.isSafeInteger(restLengthMinutes) ||
+          restLengthMinutes < 1 ||
+          !Number.isSafeInteger(pomodoroRepeats) ||
+          pomodoroRepeats < 1
+        ) {
+          return response.status(400).send({
+            message: "Pomodoro work length, rest length, and repeats must be whole numbers greater than zero",
+          });
+        }
+        pomodoroSettings = {
+          workLengthMinutes,
+          restLengthMinutes,
+          pomodoroRepeats,
+        };
+      } else if (!Number.isSafeInteger(durationMinutes) || durationMinutes < 1) {
         return response.status(400).send({
           message: "Session length must be a whole number of minutes greater than zero",
         });
       }
+      const calculatedDurationMinutes =
+        mode === "pomodoro"
+          ? pomodoroSettings.workLengthMinutes * pomodoroSettings.pomodoroRepeats +
+            pomodoroSettings.restLengthMinutes *
+              (pomodoroSettings.pomodoroRepeats - 1)
+          : durationMinutes;
       const startTime = Date.now();
       return response.status(201).send(await dataLayer.createSession({
         roomId,
@@ -353,11 +380,12 @@ exports.helloWorld = onRequest({invoker: "public"}, async (request, response) =>
         startTime,
         endTime: 0,
         expirationAt:
-          startTime + durationMinutes * 60 * 1000 + SESSION_END_GRACE_MS,
+          startTime + calculatedDurationMinutes * 60 * 1000 + SESSION_END_GRACE_MS,
         continuationRound: 0,
         mode,
-        durationMinutes,
-        originalDurationMinutes: durationMinutes,
+        durationMinutes: calculatedDurationMinutes,
+        originalDurationMinutes: calculatedDurationMinutes,
+        ...pomodoroSettings,
         taskVisibility,
       }));
     }
